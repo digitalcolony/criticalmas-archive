@@ -13,7 +13,6 @@ const {
 	pagefindMode = "ignore",
 } = Astro.props;
 const fullTitle = title === "Critical MAS" ? title : `${title} | Critical MAS`;
-const pagefindCacheBuster = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15);
 ---
 
 <!doctype html>
@@ -29,10 +28,9 @@ const pagefindCacheBuster = new Date().toISOString().replace(/[-:]/g, "").slice(
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 
-		<!-- Pagefind Component UI -->
-		<link rel="stylesheet" href={`/pagefind/pagefind-component-ui.css?v=${pagefindCacheBuster}`} />
-		<script src={`/pagefind/pagefind-component-ui.js?v=${pagefindCacheBuster}`} type="module"
-		></script>
+		<script>
+			import "@pagefind/component-ui";
+		</script>
 	</head>
 	<body class="min-h-screen flex flex-col">
 		<header class="border-b-2 border-gray-200 bg-white" data-pagefind-ignore>

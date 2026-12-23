@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@pagefind/component-ui/css";
 
 /* Custom theme variables - No blue colors! */
 @theme {
